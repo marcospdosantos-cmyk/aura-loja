@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato · Aura · Curadoria & Atelier</title>
+<meta name="description" content="Fale com a Dani pelo WhatsApp: dúvidas sobre peças, ajustes e pedidos.">
+<meta name="theme-color" content="#002830">
+<meta name="robots" content="noindex, nofollow"><!-- prévia: fora dos buscadores -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/aura.css">
+<link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+</head>
+<body data-pagina="contato">
+<!-- Cabeçalho, rodapé, sacola e janela da peça entram por assets/js/aura.js -->
+<main id="conteudo">
+<section class="pagina-topo">
+  <div class="wrap">
+    <h1 class="tt">Contato</h1>
+    <div class="barra" aria-hidden="true"></div>
+    <p>Dúvidas sobre uma peça, um ajuste ou um pedido? Fale direto com a Dani.</p>
+  </div>
+</section>
+<section class="conteudo">
+  <div class="wrap contato-grade">
+    <div>
+      <div class="canal">
+        <h2>WhatsApp</h2>
+        <p>É por lá que a Dani responde dúvidas, confirma pedidos e combina pagamento e entrega.</p>
+        <span class="numero" data-whatsapp-numero></span>
+        <a class="btn btn-petroleo" data-wa="Olá, Dani! Vim pelo site da Aura e gostaria de tirar uma dúvida." href="#"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Abrir conversa</a>
+      </div>
+      <div class="canal" data-insta-bloco>
+        <h2>Instagram</h2>
+        <p>Bastidores do ateliê, peças novas e o que vem por aí.</p>
+        <a class="btn btn-contorno" data-insta href="#"><svg aria-hidden="true"><use href="#i-insta"/></svg>Seguir a Aura</a>
+      </div>
+      <div class="canal">
+        <h2>Antes de escrever</h2>
+        <p>Talvez a resposta já esteja por aqui: <a href="como-comprar.html">como comprar</a>, <a href="guia-de-medidas.html">guia de medidas</a>, <a href="frete-e-prazos.html">frete e prazos</a> e <a href="trocas-e-devolucoes.html">trocas e devoluções</a>.</p>
+      </div>
+    </div>
+    <form class="form-caixa" id="form-contato" novalidate>
+      <h2>Mande sua mensagem</h2>
+      <p>Escreva aqui e envie pelo WhatsApp: a mensagem já vai pronta para a Dani.</p>
+      <label class="campo"><span>Seu nome</span><input type="text" id="contato-nome" autocomplete="name"></label>
+      <label class="campo"><span>Assunto</span>
+        <select id="contato-assunto">
+          <option>Dúvida sobre uma peça do ateliê</option>
+          <option>Ajuste ou medida personalizada</option>
+          <option>Pedido que já fiz</option>
+          <option>Brechó</option>
+          <option>Imports</option>
+          <option>Outro assunto</option>
+        </select>
+      </label>
+      <label class="campo"><span>Mensagem</span><textarea id="contato-msg" rows="5"></textarea></label>
+      <p class="erro" id="contato-erro" role="alert" hidden></p>
+      <button class="btn btn-ouro" type="submit"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="produtos.js"></script>
+<script src="brecho.js"></script>
+<script src="assets/js/aura.js"></script>
+</body>
+</html>

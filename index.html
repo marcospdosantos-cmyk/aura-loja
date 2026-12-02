@@ -10,1095 +10,121 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/aura.css">
 <link rel="icon" type="image/png" href="assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
-<style>
-/* Adjust Smile (TimelessType.co), versão DEMO: os números foram trocados por um selo da fundição; use só em títulos sem números */
-@font-face{font-family:"Adjust Smile"; src:url("assets/fontes/adjust-smile.woff") format("woff"); font-weight:400; font-style:normal; font-display:swap}
-:root{
-  --petroleo:#002830; --petroleo-escuro:#001C22; --petroleo-claro:#0A3B45;
-  --dourado:#C9A87C; --dourado-escuro:#8A6A3E;
-  --areia:#D8C7B3; --marfim:#F6F1E7; --tile:#EEE5D8;
-  --grafite:#2E2E2E; --grafite-suave:#5F5A54;
-  --linha:rgba(46,46,46,.14);
-  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --titulo:"Adjust Smile", "Cormorant Garamond", Georgia, serif; /* títulos principais */
-  --sans:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --arco:50% 50% 4px 4px / 38% 38% 4px 4px;
-  --header-h:76px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
-body{margin:0; background:var(--marfim); color:var(--grafite); font-family:var(--sans); font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased}
-body:has(dialog[open]){overflow:hidden}
-img{display:block; max-width:100%}
-button,input,select,textarea{font:inherit; color:inherit}
-button{cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--dourado); outline-offset:3px}
-[hidden]{display:none!important}
-.sr-only{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-.wrap{width:min(1240px, 100% - 48px); margin-inline:auto}
-
-/* ---------- aviso de prévia ---------- */
-.previa{background:var(--petroleo-escuro); color:rgba(246,241,231,.78); font-size:12.5px; text-align:center; padding:7px 16px; letter-spacing:.01em}
-
-/* ---------- cabeçalho ---------- */
-.topo{position:sticky; top:0; z-index:30; background:var(--petroleo); color:var(--marfim); border-bottom:1px solid rgba(201,168,124,.18)}
-.topo .wrap{height:var(--header-h); display:flex; align-items:center; gap:28px}
-/* logo: símbolo e nome são recortes da arte original; o subtítulo é texto (Montserrat) para continuar legível em tamanho pequeno */
-.marca{--h:50px; display:flex; align-items:center; text-decoration:none; color:#FAEEE0; flex:none}
-.marca .simbolo{height:var(--h); width:auto; flex:none}
-.marca .sep{width:1px; height:calc(var(--h) * 1.12); background:rgba(250,238,224,.8); margin-inline:calc(var(--h) * .34)}
-.marca .nome{display:flex; flex-direction:column; align-items:center; line-height:1}
-.marca .nome img{height:calc(var(--h) * .384); width:auto}
-.marca .nome small{font-size:calc(var(--h) * .142); font-weight:500; letter-spacing:.26em; margin-right:-.26em; margin-top:calc(var(--h) * .17); white-space:nowrap}
-.topo nav{margin-left:auto; display:flex; gap:28px; font-size:14px}
-.topo nav a{text-decoration:none; color:rgba(246,241,231,.86); padding:6px 0; border-bottom:1px solid transparent}
-.topo nav a:hover{color:var(--marfim); border-bottom-color:var(--dourado)}
-.btn-sacola{display:flex; align-items:center; gap:10px; background:transparent; border:1px solid rgba(201,168,124,.6); color:var(--marfim); border-radius:999px; padding:9px 16px 9px 14px; font-size:14px}
-.btn-sacola:hover{background:rgba(201,168,124,.12)}
-.btn-sacola svg{width:19px; height:19px}
-.btn-sacola .qtd{min-width:22px; height:22px; border-radius:999px; background:var(--dourado); color:var(--petroleo-escuro); font-size:12px; font-weight:600; display:grid; place-items:center; padding:0 6px}
-.btn-sacola .qtd[data-zero]{background:rgba(246,241,231,.18); color:var(--marfim)}
-
-/* ---------- hero ---------- */
-.hero{position:relative; color:var(--marfim); overflow:hidden; isolation:isolate;
-  background:linear-gradient(90deg, rgba(3,28,35,.42) 0%, rgba(3,28,35,.18) 38%, rgba(3,28,35,0) 58%), #05262E url("assets/hero/fundo-tecido.jpg") left center / cover no-repeat}
-.hero h1, .hero-texto p{text-shadow:0 1px 22px rgba(2,22,28,.6)}
-.hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; align-items:end; gap:48px; min-height:min(640px, calc(100svh - var(--header-h) - 30px)); padding-top:64px}
-.hero-texto{padding-bottom:88px; max-width:560px}
-/* a fonte de título fica mais equilibrada sem o kerning e as ligaduras dela (o "st" virava "ſt") */
-.hero h1, .colecao h2, .como h2{font-variant-ligatures:none; font-kerning:none}
-.hero h1{font-family:var(--titulo); font-weight:400; font-size:clamp(38px, 4.7vw, 64px); line-height:1.1; margin:0; letter-spacing:0}
-.hero h1 span{display:block; white-space:nowrap} /* quebra fixa em 3 linhas */
-.hero .barra{width:56px; height:2px; background:var(--dourado); margin:30px 0 26px}
-.hero p{font-size:17px; line-height:1.65; color:rgba(246,241,231,.84); margin:0 0 34px; max-width:440px}
-.acoes{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:999px; padding:14px 26px; font-size:14.5px; font-weight:500; text-decoration:none; border:1px solid transparent; transition:background-color .2s, color .2s, border-color .2s}
-.btn-ouro{background:var(--dourado); color:var(--petroleo-escuro)}
-.btn-ouro:hover{background:#D6B98F}
-.btn-linha{border-color:rgba(246,241,231,.4); color:var(--marfim)}
-.btn-linha:hover{border-color:var(--dourado)}
-.btn-petroleo{background:var(--petroleo); color:var(--marfim)}
-.btn-petroleo:hover{background:var(--petroleo-claro)}
-.btn svg{width:18px; height:18px}
-
-.hero-arte{position:relative; align-self:end; justify-self:center; width:min(460px, 100%); aspect-ratio:460/580}
-.hero-arte .arco{position:absolute; inset:0; border-radius:50% 50% 0 0 / 36% 36% 0 0}
-.hero-arte .arco-linha{border:1px solid var(--dourado); border-bottom:0; transform:translate(22px,-22px); opacity:.75}
-.hero-arte .arco-fundo{background:linear-gradient(180deg, #0C3F49 0%, #05323B 55%, #002830 100%); overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(201,168,124,.25)}
-.hero-arte .busto{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top}
-.hero-arte .legenda{position:absolute; left:-8px; bottom:26%; z-index:3; transform:translateX(-100%); font-family:var(--serif); font-style:italic; font-size:17px; color:rgba(246,241,231,.75); white-space:nowrap; display:flex; align-items:center; gap:12px}
-.hero-arte .legenda::after{content:""; width:46px; height:1px; background:var(--dourado)}
-
-/* ---------- valores ---------- */
-.valores{border-bottom:1px solid var(--linha)}
-.valores ul{list-style:none; margin:0 auto; padding:34px 0; display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
-.valores li{display:flex; gap:16px; align-items:flex-start}
-.valores svg{width:34px; height:34px; color:var(--dourado-escuro); flex:none; stroke-width:1.2}
-.valores strong{display:block; font-family:var(--serif); font-size:21px; font-weight:500; line-height:1.15; color:var(--petroleo)}
-.valores span{font-size:13.5px; color:var(--grafite-suave); line-height:1.5}
-
-/* ---------- coleção ---------- */
-.colecao{padding:76px 0 40px; scroll-margin-top:calc(var(--header-h) - 1px)}
-.colecao-cabeca{display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap; margin-bottom:28px}
-.colecao h2, .como h2{font-family:var(--titulo); font-weight:400; font-size:clamp(32px, 3.4vw, 44px); line-height:1.1; margin:0; color:var(--petroleo)}
-.colecao-cabeca p{margin:0; color:var(--grafite-suave); max-width:540px}
-
-/* departamentos: Ateliê, Brechó e Imports */
-.deptos{display:flex; gap:40px; margin-top:22px; border-bottom:1px solid var(--linha)}
-.depto{display:flex; align-items:center; gap:10px; background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:0 2px 14px;
-  font-family:var(--serif); font-size:27px; font-weight:500; line-height:1.1; color:var(--grafite-suave); transition:color .15s, border-color .15s}
-.depto:hover{color:var(--petroleo)}
-.depto[aria-selected="true"]{color:var(--petroleo); border-bottom-color:var(--dourado)}
-.depto small{font-family:var(--sans); font-size:12px; font-weight:500; line-height:1; color:var(--grafite-suave)}
-.depto small.breve, .tag-breve{border:1px solid rgba(138,106,62,.45); color:var(--dourado-escuro); border-radius:999px; padding:4px 9px; font-family:var(--sans); font-size:11.5px; font-weight:500; line-height:1; white-space:nowrap}
-.painel{padding-top:32px}
-
-/* brechó: em breve */
-.embreve{display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,340px); gap:64px; align-items:center; padding:4px 0 24px}
-.embreve h3, .imports h3{font-family:var(--titulo); font-weight:400; font-size:clamp(30px, 3vw, 40px); line-height:1.1; margin:0; color:var(--petroleo); display:flex; align-items:center; gap:14px; flex-wrap:wrap}
-.embreve-texto > p{margin:14px 0 26px; color:var(--grafite-suave); max-width:520px; font-size:16px}
-.promessas{list-style:none; margin:0 0 30px; padding:0; display:grid; gap:16px; max-width:520px}
-.promessas li{position:relative; padding-left:24px}
-.promessas li::before{content:""; position:absolute; left:0; top:.78em; width:12px; height:1px; background:var(--dourado-escuro)}
-.promessas strong{display:block; font-family:var(--serif); font-size:21px; font-weight:500; line-height:1.2; color:var(--petroleo)}
-.promessas span{font-size:14px; color:var(--grafite-suave)}
-.embreve-arte{position:relative; aspect-ratio:4/5; width:100%}
-.embreve-arte .arco{position:absolute; inset:0; border-radius:var(--arco)}
-.embreve-arte .arco-linha{border:1px solid var(--dourado); transform:translate(16px,-16px); opacity:.75}
-.embreve-arte .arco-fundo{background:var(--tile); display:grid; place-items:center}
-.embreve-arte svg{width:48%; aspect-ratio:1; color:var(--dourado-escuro); stroke-width:.42}
-
-/* brechó: vitrine de peças únicas */
-.card .detalhe{grid-column:1/-1; margin:4px 0 0; font-size:12.5px; color:var(--grafite-suave)}
-.card.vendida .foto img{filter:grayscale(1); opacity:.5}
-.card.vendida .preco{color:var(--grafite-suave); font-weight:400}
-.selo.selo-vendida{background:var(--grafite)}
-#contagem-brecho{margin-top:0}
-.ficha{margin:0; display:grid; gap:8px}
-.ficha div{display:grid; grid-template-columns:minmax(120px, .8fr) 1.2fr; gap:12px; font-size:14px}
-.ficha dt{color:var(--grafite-suave)}
-.ficha dd{margin:0}
-.ficha-nota{margin:10px 0 0; font-size:12.5px; color:var(--grafite-suave)}
-
-/* imports: em breve */
-.imports{border-radius:14px; color:var(--marfim); padding:clamp(28px, 5vw, 56px);
-  background:linear-gradient(90deg, rgba(0,32,39,.5), rgba(0,40,48,.93) 58%), #002830 url("assets/hero/fundo-tecido.jpg") left center / cover no-repeat}
-.imports h3{color:var(--marfim)}
-.imports .tag-breve{border-color:rgba(201,168,124,.6); color:var(--dourado)}
-.imports-topo p{margin:14px 0 0; max-width:560px; font-size:16px; color:rgba(246,241,231,.84)}
-.imports-grade{list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:22px}
-.imp{display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; color:inherit; border-radius:10px}
-.imp-arco{width:100%; aspect-ratio:4/5; border-radius:var(--arco); background:linear-gradient(180deg, #0C3F49 0%, #002830 100%); box-shadow:inset 0 0 0 1px rgba(201,168,124,.28); display:grid; place-items:center; transition:box-shadow .2s}
-.imp-arco svg{width:66%; height:auto; color:var(--dourado); fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
-.imp:hover .imp-arco{box-shadow:inset 0 0 0 1px var(--dourado)}
-.imp strong{margin-top:14px; font-family:var(--serif); font-size:21px; font-weight:500; line-height:1.15}
-.imp .imp-acao{margin-top:4px; font-size:12.5px; color:var(--dourado); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(201,168,124,.5)}
-.imports-outro{margin:36px 0 0; font-size:14px; color:rgba(246,241,231,.78)}
-.imports-outro a{color:var(--dourado)}
-.ferramentas{position:sticky; top:var(--header-h); z-index:20; background:rgba(246,241,231,.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-block:1px solid var(--linha); margin-bottom:36px}
-.ferramentas .wrap{padding:12px 0}
-.chips{display:flex; flex-wrap:wrap; gap:8px; padding:2px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none; border:1px solid rgba(0,40,48,.28); background:transparent; color:var(--petroleo); border-radius:999px; padding:8px 14px; font-size:13.5px; white-space:nowrap; display:flex; gap:7px; align-items:baseline; transition:background-color .15s, color .15s}
-.busca-ordem{display:flex; gap:10px; align-items:center}
-.chip small{font-size:11.5px; opacity:.6}
-.chip:hover{border-color:var(--petroleo)}
-.chip[aria-pressed="true"]{background:var(--petroleo); border-color:var(--petroleo); color:var(--marfim)}
-.chip[aria-pressed="true"] small{opacity:.75}
-.busca{position:relative; flex:none}
-.busca svg{position:absolute; left:12px; top:50%; translate:0 -50%; width:16px; height:16px; color:var(--grafite-suave); pointer-events:none}
-.busca input{width:260px; border:1px solid var(--linha); background:#fff; border-radius:999px; padding:8px 14px 8px 36px; font-size:13.5px}
-.busca input:focus{outline:none; border-color:var(--petroleo)}
-.ordem select{border:1px solid var(--linha); background:#fff; border-radius:999px; padding:8px 34px 8px 14px; font-size:13.5px; appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232E2E2E' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center}
-
-.grade{display:grid; grid-template-columns:repeat(auto-fill, minmax(232px,1fr)); gap:44px 24px}
-.card{position:relative}
-.card a{text-decoration:none; color:inherit; display:block; border-radius:8px}
-.card .foto{position:relative; aspect-ratio:4/5; border-radius:var(--arco); background:var(--tile); overflow:hidden}
-.card .foto img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply; transition:opacity .35s ease}
-.card .foto img + img{opacity:0}
-.card a:hover .foto img + img, .card a:focus-visible .foto img + img{opacity:1}
-.selo{position:absolute; left:12px; bottom:12px; z-index:1; background:var(--petroleo); color:var(--marfim); font-size:11.5px; padding:4px 10px; border-radius:999px; letter-spacing:.02em}
-.card .info{padding:14px 2px 0; display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:baseline}
-.card h3{font-family:var(--serif); font-weight:500; font-size:21px; line-height:1.15; margin:0}
-.card .preco{font-size:14.5px; font-weight:500; white-space:nowrap}
-.card .cores{grid-column:1/-1; display:flex; gap:6px; align-items:center; margin-top:6px}
-.bolinha{width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.14); flex:none}
-.card .cores span.txt{font-size:12px; color:var(--grafite-suave); margin-left:4px}
-.vazio{grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--grafite-suave)}
-.vazio p{margin:0 0 18px; font-size:16px}
-.contagem{font-size:13.5px; color:var(--grafite-suave); margin:-16px 0 26px}
-
-/* ---------- como comprar ---------- */
-.como{padding:80px 0 96px; border-top:1px solid var(--linha); margin-top:60px; scroll-margin-top:var(--header-h)}
-.como .wrap{display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:start}
-.como .intro p{color:var(--grafite-suave); margin:16px 0 0; max-width:360px}
-.passos{list-style:none; margin:0; padding:0; display:grid; gap:0; counter-reset:passo}
-.passos li{counter-increment:passo; display:grid; grid-template-columns:64px 1fr; gap:18px; padding:24px 0; border-bottom:1px solid var(--linha)}
-.passos li:first-child{padding-top:4px}
-.passos li::before{content:counter(passo); font-family:var(--serif); font-size:44px; line-height:1; color:var(--dourado-escuro)}
-.passos strong{display:block; font-family:var(--serif); font-size:24px; font-weight:500; color:var(--petroleo); line-height:1.2; margin-bottom:4px}
-.passos span{color:var(--grafite-suave)}
-
-/* ---------- rodapé ---------- */
-.rodape{background:var(--petroleo); color:rgba(246,241,231,.8); padding:56px 0 36px; font-size:14px}
-.rodape .wrap{display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center}
-.rodape .marca{--h:62px}
-.rodape .frase{font-family:var(--serif); font-style:italic; font-size:22px; color:var(--marfim); margin:22px 0 0}
-.rodape .fim{grid-column:1/-1; border-top:1px solid rgba(201,168,124,.25); padding-top:22px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:12.5px; color:rgba(246,241,231,.6)}
-
-/* ---------- diálogos ---------- */
-dialog{border:0; padding:0; color:var(--grafite); background:var(--marfim)}
-dialog::backdrop{background:rgba(7,32,37,.62); backdrop-filter:blur(2px)}
-.fechar{position:absolute; top:14px; right:14px; z-index:5; width:42px; height:42px; border-radius:50%; border:0; background:rgba(246,241,231,.92); display:grid; place-items:center; box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.fechar:hover{background:#fff}
-.fechar svg{width:18px; height:18px}
-
-/* produto */
-dialog.peca{width:min(1100px, 100vw - 40px); max-height:min(92vh, 880px); border-radius:10px; overflow:hidden}
-dialog.peca[open]{display:flex; animation:surgir .28s ease}
-.peca-rolagem{overflow:auto; width:100%}
-.peca-grade{display:grid; grid-template-columns:1.05fr 1fr; gap:44px; padding:36px 44px 40px 36px}
-.galeria .principal{position:relative; aspect-ratio:4/5; border-radius:var(--arco); background:var(--tile); overflow:hidden}
-.galeria .principal img{width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply}
-.galeria .seta{position:absolute; bottom:16px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(246,241,231,.92); display:grid; place-items:center}
-.galeria .seta svg{width:16px; height:16px}
-.galeria .seta.ant{right:64px}
-.galeria .seta.prox{right:16px}
-.miniaturas{display:flex; gap:10px; margin-top:14px}
-.miniaturas button{width:64px; aspect-ratio:4/5; padding:0; border:1px solid transparent; border-radius:50% 50% 3px 3px / 38% 38% 3px 3px; background:var(--tile); overflow:hidden}
-.miniaturas button img{width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply}
-.miniaturas button[aria-current="true"]{border-color:var(--petroleo); box-shadow:0 0 0 1px var(--petroleo)}
-.detalhes{padding-top:12px}
-.detalhes .tipo{font-size:13px; color:var(--grafite-suave); margin:0 0 6px}
-.detalhes h2{font-family:var(--serif); font-weight:500; font-size:clamp(32px, 3.4vw, 44px); line-height:1.04; margin:0; color:var(--petroleo)}
-.detalhes .valor{font-size:22px; font-weight:500; margin:14px 0 18px}
-.detalhes .descricao{margin:0 0 10px; color:#46423D}
-.detalhes .tecido{margin:0; font-size:14px; color:var(--grafite-suave)}
-.detalhes hr{border:0; border-top:1px solid var(--linha); margin:24px 0}
-fieldset{border:0; padding:0; margin:0 0 22px}
-legend{font-size:13.5px; font-weight:500; padding:0; margin-bottom:10px; display:flex; gap:8px; width:100%}
-legend .escolha{font-weight:400; color:var(--grafite-suave)}
-legend .guia{margin-left:auto; font-weight:400; background:none; border:0; padding:0; text-decoration:underline; text-underline-offset:3px; color:var(--petroleo); font-size:13px}
-.opcoes{display:flex; flex-wrap:wrap; gap:10px}
-.opcoes input{position:absolute; opacity:0; pointer-events:none}
-.cor-op span{display:block; width:34px; height:34px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16); outline:1px solid transparent; outline-offset:3px; cursor:pointer}
-.cor-op input:checked + span{outline:1.5px solid var(--petroleo)}
-.cor-op input:focus-visible + span{outline:2px solid var(--dourado)}
-.tam-op span{display:grid; place-items:center; min-width:48px; height:44px; padding:0 12px; border:1px solid rgba(46,46,46,.25); border-radius:6px; font-size:14px; cursor:pointer; background:#fff}
-.tam-op span:hover{border-color:var(--petroleo)}
-.tam-op input:checked + span{background:var(--petroleo); border-color:var(--petroleo); color:var(--marfim)}
-.tam-op input:focus-visible + span{outline:2px solid var(--dourado); outline-offset:2px}
-.aviso-cor{font-size:13px; color:var(--grafite-suave); margin:10px 0 0; min-height:0}
-.erro{color:#9B2C22; font-size:13.5px; margin:0 0 14px}
-.comprar{display:flex; gap:12px; align-items:stretch}
-.qtd-ctrl{display:flex; align-items:center; border:1px solid rgba(46,46,46,.25); border-radius:999px; background:#fff}
-.qtd-ctrl button{width:40px; height:100%; min-height:44px; border:0; background:none; display:grid; place-items:center; border-radius:999px}
-.qtd-ctrl button svg{width:14px; height:14px}
-.qtd-ctrl output{min-width:22px; text-align:center; font-size:14.5px}
-.comprar .btn{flex:1}
-.pequeno{font-size:13px; color:var(--grafite-suave); margin:16px 0 0}
-.pequeno a{color:var(--petroleo)}
-
-/* sacola */
-dialog.sacola{margin:0 0 0 auto; width:min(460px, 100vw); height:100dvh; max-height:100dvh; max-width:100vw}
-dialog.sacola[open]{display:flex; flex-direction:column; animation:deslizar .3s ease}
-.sacola-topo{display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--linha)}
-.sacola-topo h2{font-family:var(--serif); font-weight:500; font-size:30px; margin:0; color:var(--petroleo); line-height:1}
-.sacola-topo .fechar{position:static; background:transparent}
-.sacola-itens{flex:1; overflow:auto; padding:6px 24px}
-.item{display:grid; grid-template-columns:76px 1fr auto; gap:16px; padding:18px 0; border-bottom:1px solid var(--linha)}
-.item .mini{aspect-ratio:4/5; border-radius:50% 50% 3px 3px / 38% 38% 3px 3px; background:var(--tile); overflow:hidden}
-.item .mini img{width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply}
-.item h3{font-family:var(--serif); font-size:20px; font-weight:500; margin:0; line-height:1.15}
-.item .var{font-size:13px; color:var(--grafite-suave); margin:3px 0 10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.item .linha{display:flex; align-items:center; gap:14px}
-.item .qtd-ctrl{height:36px}
-.item .qtd-ctrl button{width:32px; min-height:34px}
-.remover{background:none; border:0; padding:4px 0; font-size:12.5px; color:var(--grafite-suave); text-decoration:underline; text-underline-offset:3px}
-.item .subtotal{font-weight:500; font-size:14.5px; white-space:nowrap}
-.sacola-vazia{padding:64px 12px; text-align:center}
-.sacola-vazia svg{width:44px; height:44px; color:var(--dourado-escuro); margin:0 auto 14px}
-.sacola-vazia p{margin:0 0 22px; color:var(--grafite-suave)}
-.sacola-fim{border-top:1px solid var(--linha); padding:18px 24px 22px; background:#F1EADF}
-.total{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px}
-.total span{font-size:14px}
-.total strong{font-size:22px; font-weight:600}
-.nota{font-size:12.5px; color:var(--grafite-suave); margin:0 0 16px}
-.campo{display:block; margin-bottom:12px}
-.campo > span{display:block; font-size:13px; font-weight:500; margin-bottom:6px}
-.campo input,.campo textarea{width:100%; border:1px solid rgba(46,46,46,.22); background:#fff; border-radius:6px; padding:10px 12px; font-size:14px}
-.campo textarea{resize:vertical; min-height:44px}
-.campo input:focus,.campo textarea:focus{outline:none; border-color:var(--petroleo)}
-.entrega{display:flex; gap:8px; margin-bottom:12px}
-.entrega label{flex:1; position:relative}
-.entrega input{position:absolute; opacity:0}
-.entrega span{display:block; text-align:center; border:1px solid rgba(46,46,46,.22); background:#fff; border-radius:6px; padding:9px 8px; font-size:13px; cursor:pointer; line-height:1.3}
-.entrega input:checked + span{border-color:var(--petroleo); box-shadow:inset 0 0 0 1px var(--petroleo); color:var(--petroleo); font-weight:500}
-.entrega input:focus-visible + span{outline:2px solid var(--dourado); outline-offset:2px}
-.btn-whats{width:100%; padding:15px 20px; font-size:15px}
-.enviado{font-size:13px; background:#fff; border:1px solid var(--linha); border-radius:6px; padding:12px 14px; margin-top:12px}
-.enviado button{background:none; border:0; padding:0; color:var(--petroleo); text-decoration:underline; text-underline-offset:3px; font-size:13px}
-
-/* guia de medidas */
-dialog.guia-dlg{width:min(620px, 100vw - 32px); border-radius:10px; padding:34px 32px 28px}
-dialog.guia-dlg[open]{animation:surgir .25s ease}
-.guia-dlg h2{font-family:var(--serif); font-weight:500; font-size:32px; margin:0 0 6px; color:var(--petroleo)}
-.guia-dlg p{margin:0 0 18px; font-size:14px; color:var(--grafite-suave)}
-.guia-dlg table{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:22px}
-.guia-dlg caption{text-align:left; font-weight:500; padding-bottom:8px}
-.guia-dlg th,.guia-dlg td{padding:8px 10px; border-bottom:1px solid var(--linha); text-align:center}
-.guia-dlg th:first-child,.guia-dlg td:first-child{text-align:left}
-.guia-dlg thead th{font-weight:500; color:var(--grafite-suave); font-size:13px}
-
-@keyframes surgir{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
-@keyframes deslizar{from{transform:translateX(40px); opacity:.4}to{transform:none; opacity:1}}
-@keyframes subir{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:none}}
-.hero-texto > *{animation:subir .8s cubic-bezier(.2,.7,.2,1) both}
-.hero-texto > :nth-child(2){animation-delay:.12s}
-.hero-texto > :nth-child(3){animation-delay:.2s}
-.hero-texto > :nth-child(4){animation-delay:.28s}
-.hero-arte{animation:subir 1s .15s cubic-bezier(.2,.7,.2,1) both}
-
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important; transition:none!important}
-  html{scroll-behavior:auto}
-}
-
-/* ---------- responsivo ---------- */
-@media (max-width: 980px){
-  .topo nav{display:none}
-  .btn-sacola{margin-left:auto}
-  .hero .wrap{grid-template-columns:1fr; gap:8px; min-height:0; padding-top:48px}
-  .hero-texto{padding-bottom:20px}
-  .hero h1{font-size:clamp(38px, 11vw, 60px)} /* a linha mais longa ocupa ~6,6× o tamanho da fonte: cabe de 320px em diante */
-  .hero-arte{width:min(380px, 86%)}
-  .hero-arte .legenda{display:none}
-  .valores ul{grid-template-columns:repeat(2,1fr); gap:24px 20px}
-  .como .wrap{grid-template-columns:1fr; gap:28px}
-  .peca-grade{grid-template-columns:1fr; gap:26px; padding:20px 20px 32px}
-  .embreve{grid-template-columns:1fr; gap:40px}
-  .embreve-arte{width:min(280px, 72%); justify-self:center}
-  .imports-grade{grid-template-columns:repeat(3, minmax(0,1fr))}
-  .galeria{max-width:460px; width:100%; margin-inline:auto}
-}
-@media (max-width: 720px){
-  :root{--header-h:64px}
-  body{font-size:14.5px}
-  .wrap{width:min(1240px, 100% - 32px)}
-  .marca{--h:40px}
-  .topo .marca .nome small{font-size:6.4px; letter-spacing:.22em; margin-right:-.22em}
-  .btn-sacola .rotulo{display:none}
-  .btn-sacola{padding:8px 12px}
-  .hero p{font-size:15.5px}
-  .hero{background:linear-gradient(180deg, rgba(3,28,35,.5) 0%, rgba(3,28,35,.42) 45%, rgba(3,28,35,.12) 75%), #05262E url("assets/hero/fundo-tecido.jpg") left top / cover no-repeat}
-  .valores ul{grid-template-columns:1fr; padding:26px 0}
-  .colecao{padding-top:52px}
-  .ferramentas .wrap{padding:10px 0}
-  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  .colecao-cabeca{gap:20px}
-  .deptos{gap:20px; margin-top:18px}
-  .depto{flex-direction:column; align-items:flex-start; gap:7px; font-size:22px; padding-bottom:12px}
-  .depto small.breve{padding:3px 8px; font-size:10.5px}
-  .painel{padding-top:24px}
-  .imports-grade{grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px 16px; margin-top:30px}
-  .imp strong{font-size:19px}
-  .imp-arco{aspect-ratio:1/1.08}
-  .imp .resto{display:none}
-  .embreve-arte{display:none}
-  .busca-ordem{width:100%}
-  .busca{flex:1}
-  .busca input{width:100%}
-  .grade{grid-template-columns:repeat(2, minmax(0,1fr)); gap:30px 14px}
-  .card h3{font-size:18px}
-  .card .info{grid-template-columns:1fr}
-  .card .preco{font-size:13.5px}
-  .selo{left:8px; bottom:8px; font-size:10.5px; padding:3px 8px}
-  dialog.peca{width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; border-radius:0}
-  .rodape .wrap{grid-template-columns:1fr}
-  .passos li{grid-template-columns:48px 1fr}
-}
-</style>
 </head>
-<body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-sacola" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></g></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-busca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
-  <symbol id="i-conversa" viewBox="0 0 24 24"><path d="M4 18.5l1.3-3.6A7.8 7.8 0 1 1 8.6 18zM9 10.5h.01M12 10.5h.01M15 10.5h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-diamante" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M8 14l5-7h14l5 7-12 19z"/><path d="M8 14h24M13 7l3 7 4-7 4 7 3-7M16 14l4 19 4-19"/></g></symbol>
-  <symbol id="i-camadas" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M20 7l14 7-14 7-14-7z"/><path d="M6 20l14 7 14-7M6 26l14 7 14-7"/></g></symbol>
-  <symbol id="i-cabide" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.3-1.5 2.4v1"/><path d="M20 17L5 28.5c-.8.6-.4 1.5.6 1.5h28.8c1 0 1.4-.9.6-1.5z"/></g></symbol>
-  <symbol id="i-folha" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M31 7C17 8 9 15 10 27c0 2 .5 4 1 5 12 1 19-8 20-25z"/><path d="M11 32c5-8 10-14 17-20"/></g></symbol>
-</svg>
-
-<div class="previa">Prévia da loja Aura: fotos ilustrativas e preços a definir.</div>
-
-<header class="topo">
+<body data-pagina="inicio">
+<!-- Cabeçalho, rodapé, sacola e janela da peça entram por assets/js/aura.js -->
+<main id="conteudo">
+<section class="hero" aria-labelledby="titulo-hero">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="Aura Curadoria e Atelier, início">
-      <img class="simbolo" src="assets/marca/aura-simbolo.webp" alt="" width="260" height="200">
-      <span class="sep" aria-hidden="true"></span>
-      <span class="nome" aria-hidden="true"><img src="assets/marca/aura-nome.webp" alt="" width="728" height="110"><small>CURADORIA &amp; ATELIER</small></span>
-    </a>
-    <nav aria-label="Principal">
-      <a href="#atelie" data-depto="atelie">Ateliê</a>
-      <a href="#brecho" data-depto="brecho">Brechó</a>
-      <a href="#imports" data-depto="imports">Imports</a>
-      <a href="#como-comprar">Como comprar</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <button class="btn-sacola" type="button" id="abrir-sacola" aria-haspopup="dialog">
-      <svg aria-hidden="true"><use href="#i-sacola"/></svg>
-      <span class="rotulo">Sacola</span>
-      <span class="qtd" id="qtd-sacola" data-zero>0</span>
-      <span class="sr-only" id="qtd-sacola-sr">itens na sacola</span>
-    </button>
+    <div class="hero-texto">
+      <h1 class="tt" id="titulo-hero"><span>A essência</span> <span>da sua história</span> <span>em cada peça</span></h1>
+      <div class="barra" aria-hidden="true"></div>
+      <p>Curadoria, criação e edição de peças únicas, que unem estética, propósito e autenticidade. Escolha seu modelo, a cor e o tamanho, e a Dani produz no ateliê para você.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="atelie.html">Ver o ateliê</a>
+        <a class="btn btn-linha" href="como-comprar.html">Como comprar</a>
+      </div>
+    </div>
+    <div class="hero-arte" aria-hidden="true">
+      <div class="arco arco-linha"></div>
+      <div class="arco arco-fundo"><img class="busto" src="assets/hero/trama-busto.webp" alt="" width="400" height="504"></div>
+      <span class="legenda">Vestido Trama</span>
+    </div>
   </div>
-</header>
+</section>
 
-<main id="inicio">
-  <section class="hero" aria-labelledby="titulo-hero">
-    <div class="wrap">
-      <div class="hero-texto">
-        <h1 id="titulo-hero"><span>A essência</span> <span>da sua história</span> <span>em cada peça</span></h1>
-        <div class="barra" aria-hidden="true"></div>
-        <p>Curadoria, criação e edição de peças únicas, que unem estética, propósito e autenticidade. Escolha seu modelo, a cor e o tamanho, e a Dani produz no ateliê para você.</p>
+<section class="secao" aria-labelledby="titulo-processo">
+  <div class="wrap">
+    <div class="secao-cabeca">
+      <div>
+        <h2 class="tt" id="titulo-processo">Feita para você, peça por peça</h2>
+        <p>As peças do ateliê não ficam em estoque: cada uma é produzida depois do seu pedido, no tamanho e na cor que você escolheu.</p>
+      </div>
+    </div>
+    <ol class="etapas">
+      <li><strong>Você escolhe</strong><span>O modelo, a cor e o tamanho, aqui no site. O pedido segue pelo WhatsApp e a Dani confirma os detalhes com você.</span></li>
+      <li><strong>Corte</strong><span>O tecido é separado e cortado para a sua peça, no tamanho escolhido ou com o ajuste que vocês combinarem.</span></li>
+      <li><strong>Costura e acabamento</strong><span>A Dani monta e finaliza cada peça no ateliê, com acabamento de alfaiataria.</span></li>
+      <li><strong>A caminho</strong><span>Pronta, a peça é passada, conferida e embalada com cuidado para seguir até você.</span></li>
+    </ol>
+    <p class="processo-nota" data-prazo></p>
+
+    <div class="sub-cabeca">
+      <h3>Destaques do ateliê</h3>
+      <a class="ver-tudo" href="atelie.html">Ver as <span data-total-atelie>peças</span></a>
+    </div>
+    <div class="grade grade-4" id="home-atelie"></div>
+  </div>
+</section>
+
+<section class="secao secao-tile" aria-label="Brechó">
+  <div class="wrap">
+    <div class="embreve" data-brecho-vazio>
+      <div class="embreve-texto">
+        <h2 class="tt">Brechó Aura <span class="tag-breve">Em breve</span></h2>
+        <p>Peças únicas escolhidas a dedo pela Dani, prontas para começar uma nova história com você.</p>
+        <ul class="promessas">
+          <li><strong>Peça única</strong><span>Cada peça existe uma vez só, sem reposição.</span></li>
+          <li><strong>Medidas reais</strong><span>Além do tamanho da etiqueta, você vê as medidas da própria peça.</span></li>
+          <li><strong>Estado descrito</strong><span>Fotos de frente, costas e detalhes, com qualquer marquinha avisada.</span></li>
+        </ul>
         <div class="acoes">
-          <a class="btn btn-ouro" href="#colecao">Ver a coleção</a>
-          <a class="btn btn-linha" href="#como-comprar">Como comprar</a>
+          <a class="btn btn-petroleo" data-wa="Olá, Dani! Pode me avisar quando o brechó da Aura abrir?" href="#"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Me avise quando abrir</a>
+          <a class="ver-tudo" href="brecho.html">Conhecer o brechó</a>
         </div>
       </div>
-      <div class="hero-arte" aria-hidden="true">
+      <div class="embreve-arte" aria-hidden="true">
         <div class="arco arco-linha"></div>
-        <div class="arco arco-fundo">
-          <img class="busto" src="assets/hero/trama-busto.webp" alt="" width="400" height="504">
+        <div class="arco arco-fundo"><svg><use href="#i-cabide"/></svg></div>
+      </div>
+    </div>
+    <div data-brecho-cheio hidden>
+      <div class="secao-cabeca">
+        <div>
+          <h2 class="tt">Brechó Aura</h2>
+          <p>Peças únicas escolhidas pela Dani. Cada uma existe uma vez só.</p>
         </div>
-        <span class="legenda">Vestido Trama</span>
+        <a class="ver-tudo" href="brecho.html">Ver o brechó</a>
       </div>
+      <div class="grade grade-4" id="home-brecho"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="valores" aria-label="O que guia a Aura">
-    <ul class="wrap">
-      <li><svg aria-hidden="true"><use href="#i-diamante"/></svg><div><strong>Seleção curada</strong><span>Cada modelo é escolhido a dedo para compor um guarda-roupa com intenção.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#i-camadas"/></svg><div><strong>Edições limitadas</strong><span>Poucas peças de cada modelo, para você não se ver em todo lugar.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#i-cabide"/></svg><div><strong>Atelier autoral</strong><span>Modelagem e costura feitas pela Dani, com acabamento de alfaiataria.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#i-folha"/></svg><div><strong>Produção consciente</strong><span>Feita sob encomenda, sem estoque parado e sem desperdício.</span></div></li>
-    </ul>
-  </section>
-
-  <section class="colecao" id="colecao" aria-labelledby="titulo-colecao">
-    <div class="wrap">
-      <h2 id="titulo-colecao">A coleção</h2>
-      <div class="deptos" role="tablist" aria-label="Departamentos da loja">
-        <button type="button" class="depto" role="tab" id="aba-atelie" aria-controls="painel-atelie" aria-selected="true">Ateliê <small id="conta-atelie"></small></button>
-        <button type="button" class="depto" role="tab" id="aba-brecho" aria-controls="painel-brecho" aria-selected="false" tabindex="-1">Brechó <small class="breve" id="conta-brecho">em breve</small></button>
-        <button type="button" class="depto" role="tab" id="aba-imports" aria-controls="painel-imports" aria-selected="false" tabindex="-1">Imports <small class="breve">em breve</small></button>
-      </div>
-    </div>
-
-    <div class="painel" id="painel-atelie" role="tabpanel" aria-labelledby="aba-atelie">
-    <div class="wrap colecao-cabeca">
-      <p>Peças feitas à mão no ateliê da Dani. Filtre pelo tipo, abra o modelo para escolher cor e tamanho e monte sua sacola. O pedido é finalizado pelo WhatsApp.</p>
-      <div class="busca-ordem">
-        <label class="busca"><span class="sr-only">Buscar peça</span>
-          <svg aria-hidden="true"><use href="#i-busca"/></svg>
-          <input type="search" id="busca" placeholder="Buscar peça ou tecido" autocomplete="off">
-        </label>
-        <label class="ordem"><span class="sr-only">Ordenar</span>
-          <select id="ordem">
-            <option value="destaques">Destaques</option>
-            <option value="menor">Menor preço</option>
-            <option value="maior">Maior preço</option>
-            <option value="nome">Nome, de A a Z</option>
-          </select>
-        </label>
-      </div>
-    </div>
-    <div class="ferramentas">
-      <div class="wrap">
-        <div class="chips" id="chips" role="group" aria-label="Tipo de peça"></div>
-      </div>
-    </div>
-    <div class="wrap">
-      <p class="contagem" id="contagem" aria-live="polite"></p>
-      <div class="grade" id="grade"></div>
-    </div>
-    </div>
-
-    <div class="painel" id="painel-brecho" role="tabpanel" aria-labelledby="aba-brecho" hidden>
-      <div class="wrap">
-        <div class="embreve" id="brecho-embreve">
-          <div class="embreve-texto">
-            <h3>Brechó Aura <span class="tag-breve">Em breve</span></h3>
-            <p>Peças únicas escolhidas a dedo pela Dani, prontas para começar uma nova história com você. As primeiras chegam em breve.</p>
-            <ul class="promessas">
-              <li><strong>Peça única</strong><span>Cada peça existe uma vez só, sem reposição.</span></li>
-              <li><strong>Medidas reais</strong><span>Além do tamanho da etiqueta, você vê as medidas da própria peça.</span></li>
-              <li><strong>Estado descrito</strong><span>Fotos de frente, costas e detalhes, com qualquer marquinha avisada.</span></li>
-            </ul>
-            <a class="btn btn-petroleo" id="brecho-avisar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Me avise quando abrir</a>
-          </div>
-          <div class="embreve-arte" aria-hidden="true">
-            <div class="arco arco-linha"></div>
-            <div class="arco arco-fundo"><svg><use href="#i-cabide"/></svg></div>
-          </div>
-        </div>
-        <div id="brecho-vitrine" hidden>
-          <div class="colecao-cabeca"><p>Peças únicas escolhidas pela Dani. Cada uma existe uma vez só: confira o tamanho, as medidas reais e o estado antes de levar.</p></div>
-          <p class="contagem" id="contagem-brecho" aria-live="polite"></p>
-          <div class="grade" id="grade-brecho"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="painel" id="painel-imports" role="tabpanel" aria-labelledby="aba-imports" hidden>
-      <div class="wrap">
-        <div class="imports">
-          <div class="imports-topo">
-            <h3>Imports <span class="tag-breve">Em breve</span></h3>
-            <p>A Aura também vai trazer tecnologia importada, escolhida com o mesmo cuidado das roupas. Toque no que você procura e a Dani te avisa quando chegar.</p>
-          </div>
-          <ul class="imports-grade">
-            <li><a class="imp" data-interesse="iPhone" href="#" target="_blank" rel="noopener">
-              <span class="imp-arco" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="38" y="14" width="44" height="92" rx="9"/><rect x="43" y="19" width="20" height="20" rx="5"/><circle cx="49" cy="25" r="3.4"/><circle cx="49" cy="33.5" r="3.4"/><circle cx="57.5" cy="29.2" r="3.4"/><path d="M84.5 36v10"/></svg></span>
-              <strong>iPhone</strong><span class="imp-acao">Me avise<span class="resto"> quando chegar</span></span></a></li>
-            <li><a class="imp" data-interesse="Apple Watch" href="#" target="_blank" rel="noopener">
-              <span class="imp-arco" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M45 38l3-25h24l3 25M45 86l3 25h24l3-25"/><rect x="37" y="38" width="46" height="48" rx="12"/><rect x="42" y="43" width="36" height="38" rx="8"/><rect x="83" y="52" width="4" height="10" rx="2"/><path d="M84.5 68v6"/></svg></span>
-              <strong>Apple Watch</strong><span class="imp-acao">Me avise<span class="resto"> quando chegar</span></span></a></li>
-            <li><a class="imp" data-interesse="AirPods" href="#" target="_blank" rel="noopener">
-              <span class="imp-arco" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M55.3 48.1V84a4 4 0 0 1-8 0V55.6A12 12 0 1 1 55.3 48.1z"/><path d="M64.7 42.1V78a4 4 0 0 0 8 0V49.6A12 12 0 1 0 64.7 42.1z"/><circle cx="40.5" cy="42.5" r="2.4"/><circle cx="79.5" cy="36.5" r="2.4"/></svg></span>
-              <strong>AirPods</strong><span class="imp-acao">Me avise<span class="resto"> quando chegar</span></span></a></li>
-            <li><a class="imp" data-interesse="iPad" href="#" target="_blank" rel="noopener">
-              <span class="imp-arco" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="28" y="14" width="64" height="92" rx="8"/><rect x="33.5" y="20.5" width="53" height="79" rx="3"/><circle cx="60" cy="17.3" r=".9"/></svg></span>
-              <strong>iPad</strong><span class="imp-acao">Me avise<span class="resto"> quando chegar</span></span></a></li>
-            <li><a class="imp" data-interesse="MacBook" href="#" target="_blank" rel="noopener">
-              <span class="imp-arco" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="24" y="30" width="72" height="46" rx="4"/><rect x="28.5" y="34.5" width="63" height="37" rx="1.5"/><path d="M14 76h92v3a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z"/><path d="M52 76.5a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3"/></svg></span>
-              <strong>MacBook</strong><span class="imp-acao">Me avise<span class="resto"> quando chegar</span></span></a></li>
-            <li><a class="imp" data-interesse="acessórios (capas, pulseiras e carregadores)" href="#" target="_blank" rel="noopener">
-              <span class="imp-arco" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="26" y="30" width="36" height="36" rx="7"/><path d="M38 30v-9M50 30v-9"/><path d="M44 66c0 30 46 32 46 0V50"/><rect x="86" y="34" width="8" height="16" rx="2.5"/></svg></span>
-              <strong>Acessórios</strong><span class="imp-acao">Me avise<span class="resto"> quando chegar</span></span></a></li>
-          </ul>
-          <p class="imports-outro">Procura outro produto? <a id="imports-outro" href="#" target="_blank" rel="noopener">Conte para a Dani</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="como" id="como-comprar" aria-labelledby="titulo-como">
-    <div class="wrap">
-      <div class="intro">
-        <h2 id="titulo-como">Como comprar</h2>
-        <p>Sem cadastro e sem pagamento no site. Você monta a sacola e conversa direto com a Dani.</p>
-      </div>
-      <ol class="passos">
-        <li><div><strong>Escolha suas peças</strong><span>Abra o modelo, escolha a cor e o tamanho e adicione à sacola.</span></div></li>
-        <li><div><strong>Revise a sacola</strong><span>Ajuste quantidades, informe seu nome e como prefere receber.</span></div></li>
-        <li><div><strong>Envie pelo WhatsApp</strong><span>O resumo do pedido já vai pronto na mensagem. A Dani confirma medidas, prazo, frete e pagamento por lá.</span></div></li>
-      </ol>
-    </div>
-  </section>
-</main>
-
-<footer class="rodape" id="contato">
+<section class="secao" aria-label="Imports">
   <div class="wrap">
-    <div>
-      <a class="marca" href="#inicio" aria-label="Aura Curadoria e Atelier, voltar ao início">
-        <img class="simbolo" src="assets/marca/aura-simbolo.webp" alt="" width="260" height="200">
-        <span class="sep" aria-hidden="true"></span>
-        <span class="nome" aria-hidden="true"><img src="assets/marca/aura-nome.webp" alt="" width="728" height="110"><small>CURADORIA &amp; ATELIER</small></span>
-      </a>
-      <p class="frase">A essência da sua história em cada peça.</p>
-    </div>
-    <a class="btn btn-ouro" id="whats-rodape" href="#" target="_blank" rel="noopener">
-      <svg aria-hidden="true"><use href="#i-conversa"/></svg>Falar com a Dani
-    </a>
-    <div class="fim">
-      <span>© 2026 Aura Curadoria &amp; Atelier</span>
-      <span>Página demonstrativa: fotos ilustrativas, preços e prazos sujeitos a ajuste.</span>
-    </div>
-  </div>
-</footer>
-
-<!-- produto -->
-<dialog class="peca" id="dlg-peca" aria-labelledby="peca-nome">
-  <button class="fechar" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-  <div class="peca-rolagem">
-    <div class="peca-grade">
-      <div class="galeria">
-        <div class="principal">
-          <img id="peca-foto" alt="">
-          <button class="seta ant" type="button" id="foto-ant" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button>
-          <button class="seta prox" type="button" id="foto-prox" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+    <div class="imports">
+      <div class="imports-topo">
+        <div>
+          <h2 class="tt">Imports <span class="tag-breve">Em breve</span></h2>
+          <p>Tecnologia importada, escolhida com o mesmo cuidado das roupas. Toque no que você procura e a Dani te avisa quando chegar.</p>
         </div>
-        <div class="miniaturas" id="peca-miniaturas"></div>
+        <a class="ver-tudo" href="imports.html">Ver todos os imports</a>
       </div>
-      <form class="detalhes" id="form-peca" novalidate>
-        <p class="tipo" id="peca-tipo"></p>
-        <h2 id="peca-nome"></h2>
-        <p class="valor" id="peca-preco"></p>
-        <p class="descricao" id="peca-desc"></p>
-        <p class="tecido" id="peca-tecido"></p>
-        <div id="peca-ficha" hidden></div>
-        <hr>
-        <fieldset id="campo-cor">
-          <legend>Cor <span class="escolha" id="cor-escolhida"></span></legend>
-          <div class="opcoes" id="peca-cores"></div>
-          <p class="aviso-cor" id="aviso-cor" hidden></p>
-        </fieldset>
-        <fieldset id="campo-tam">
-          <legend>Tamanho <span class="escolha" id="tam-escolhido"></span><button type="button" class="guia" id="abrir-guia">Guia de medidas</button></legend>
-          <div class="opcoes" id="peca-tamanhos"></div>
-        </fieldset>
-        <p class="erro" id="peca-erro" role="alert" hidden></p>
-        <div class="comprar">
-          <div class="qtd-ctrl" id="peca-qtd" role="group" aria-label="Quantidade">
-            <button type="button" id="qtd-menos" aria-label="Diminuir quantidade"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
-            <output id="qtd-peca" aria-live="polite">1</output>
-            <button type="button" id="qtd-mais" aria-label="Aumentar quantidade"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
-          </div>
-          <button class="btn btn-petroleo" type="submit" id="peca-adicionar">Adicionar à sacola</button>
-        </div>
-        <p class="pequeno" id="peca-prazo"></p>
-        <p class="pequeno"><span id="ajuda-texto">Precisa de ajuste ou de outra medida?</span> <a id="peca-sob-medida" href="#" target="_blank" rel="noopener">Fale com a Dani sobre esta peça</a>.</p>
-      </form>
+      <ul class="imports-grade quatro" data-imports="iPhone, Apple Watch, AirPods, MacBook"></ul>
     </div>
   </div>
-</dialog>
+</section>
 
-<!-- sacola -->
-<dialog class="sacola" id="dlg-sacola" aria-labelledby="titulo-sacola">
-  <div class="sacola-topo">
-    <h2 id="titulo-sacola">Sua sacola</h2>
-    <button class="fechar" type="button" data-fechar aria-label="Fechar sacola"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="sacola-itens" id="sacola-itens"></div>
-  <form class="sacola-fim" id="form-sacola" novalidate>
-    <div class="total"><span>Total das peças</span><strong id="sacola-total">R$ 0,00</strong></div>
-    <p class="nota">Frete e forma de pagamento são combinados com a Dani pelo WhatsApp.</p>
-    <label class="campo"><span>Seu nome</span><input type="text" id="cliente-nome" autocomplete="name" placeholder="Como a Dani pode te chamar"></label>
-    <div class="entrega" role="radiogroup" aria-label="Como prefere receber">
-      <label><input type="radio" name="entrega" value="Envio (frete a combinar)" checked><span>Receber em casa</span></label>
-      <label><input type="radio" name="entrega" value="Retirada no ateliê"><span>Retirar no ateliê</span></label>
+<section class="secao sem-topo" aria-labelledby="titulo-insta">
+  <div class="wrap">
+    <div class="secao-cabeca">
+      <div>
+        <h2 class="tt" id="titulo-insta">No Instagram</h2>
+        <p>Bastidores do ateliê, peças novas e o que vem por aí.</p>
+      </div>
+      <a class="ver-tudo" data-insta="usuario" href="#">Instagram da Aura</a>
     </div>
-    <label class="campo"><span>Observações (opcional)</span><textarea id="cliente-obs" rows="2" placeholder="Ex.: data do evento, suas medidas, dúvidas"></textarea></label>
-    <button class="btn btn-ouro btn-whats" type="submit"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Enviar pedido pelo WhatsApp</button>
-    <div class="enviado" id="enviado" hidden>Abrimos o WhatsApp com o resumo do seu pedido. Depois de enviar a mensagem, você pode <button type="button" id="esvaziar">esvaziar a sacola</button>.</div>
-  </form>
-</dialog>
-
-<!-- guia de medidas -->
-<dialog class="guia-dlg" id="dlg-guia" aria-labelledby="titulo-guia">
-  <button class="fechar" type="button" data-fechar aria-label="Fechar guia"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-  <h2 id="titulo-guia">Guia de medidas</h2>
-  <p>Medidas do corpo, em centímetros. Se ficar entre dois tamanhos, a Dani ajusta a peça para você.</p>
-  <table>
-    <caption>Blusas, camisas, vestidos, casacos e macacões</caption>
-    <thead><tr><th scope="col">Tamanho</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Quadril</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">PP</th><td>80–84</td><td>62–66</td><td>88–92</td></tr>
-      <tr><th scope="row">P</th><td>84–88</td><td>66–70</td><td>92–96</td></tr>
-      <tr><th scope="row">M</th><td>88–94</td><td>70–76</td><td>96–102</td></tr>
-      <tr><th scope="row">G</th><td>94–100</td><td>76–82</td><td>102–108</td></tr>
-      <tr><th scope="row">GG</th><td>100–106</td><td>82–88</td><td>108–114</td></tr>
-    </tbody>
-  </table>
-  <table>
-    <caption>Calças, saias, shorts e bermudas</caption>
-    <thead><tr><th scope="col">Tamanho</th><th scope="col">Cintura</th><th scope="col">Quadril</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">36</th><td>64</td><td>92</td></tr>
-      <tr><th scope="row">38</th><td>68</td><td>96</td></tr>
-      <tr><th scope="row">40</th><td>72</td><td>100</td></tr>
-      <tr><th scope="row">42</th><td>76</td><td>104</td></tr>
-      <tr><th scope="row">44</th><td>80</td><td>108</td></tr>
-      <tr><th scope="row">46</th><td>84</td><td>112</td></tr>
-    </tbody>
-  </table>
-</dialog>
-
-
+    <ul class="insta-grade" id="insta-grade"></ul>
+  </div>
+</section>
+</main>
+<script src="config.js"></script>
 <script src="produtos.js"></script>
 <script src="brecho.js"></script>
-<script>
-(() => {
-  const CFG = window.AURA_CONFIG || {};
-  const CATS = window.AURA_CATEGORIAS || [];
-  const CORES = window.AURA_CORES || {};
-  const PRODS = window.AURA_PRODUTOS || [];
-  const BRECHO = (window.AURA_BRECHO || []).map(p => ({ ...p, brecho: true }));
-  const porId = Object.fromEntries([...PRODS, ...BRECHO].map(p => [p.id, p]));
-  const nomeCat = Object.fromEntries(CATS.map(c => [c.id, c.nome]));
-  const ordemOriginal = Object.fromEntries(PRODS.map((p, i) => [p.id, i]));
-  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-  const corFundo = nome => {
-    const v = CORES[nome];
-    if (Array.isArray(v)) return `linear-gradient(135deg, ${v[0]} 0 50%, ${v[1]} 50% 100%)`;
-    return v || '#ccc';
-  };
-  const bolinha = nome => `<span class="bolinha" style="background:${corFundo(nome)}" title="${esc(nome)}"></span>`;
-
-  const waLink = texto => {
-    const num = String(CFG.whatsapp || '').replace(/\D/g, '');
-    return `https://wa.me/${num}?text=${encodeURIComponent(texto)}`;
-  };
-
-  /* ---------------- vitrine ---------------- */
-  const estado = { cat: 'todas', q: '', ordem: 'destaques' };
-
-  function renderChips() {
-    const cont = { todas: PRODS.length };
-    PRODS.forEach(p => cont[p.categoria] = (cont[p.categoria] || 0) + 1);
-    const lista = [{ id: 'todas', nome: 'Todas' }, ...CATS.filter(c => cont[c.id])];
-    $('#chips').innerHTML = lista.map(c =>
-      `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${estado.cat === c.id}">${esc(c.nome)} <small>${cont[c.id]}</small></button>`
-    ).join('');
-  }
-
-  function filtrados() {
-    const q = semAcento(estado.q.trim());
-    let lista = PRODS.filter(p =>
-      (estado.cat === 'todas' || p.categoria === estado.cat) &&
-      (!q || semAcento(`${p.nome} ${p.tecido} ${p.descricao} ${nomeCat[p.categoria] || ''} ${p.cores.join(' ')}`).includes(q))
-    );
-    const o = estado.ordem;
-    if (o === 'menor') lista.sort((a, b) => a.preco - b.preco);
-    else if (o === 'maior') lista.sort((a, b) => b.preco - a.preco);
-    else if (o === 'nome') lista.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    else lista.sort((a, b) => (b.selo ? 1 : 0) - (a.selo ? 1 : 0) || ordemOriginal[a.id] - ordemOriginal[b.id]);
-    return lista;
-  }
-
-  function cardHTML(p) {
-    const [f1, f2] = p.fotos;
-    const extra = p.cores.length > 4 ? `<span class="txt">+${p.cores.length - 4}</span>` : '';
-    return `<article class="card">
-      <a href="#peca/${p.id}" aria-label="${esc(p.nome)}, ${brl.format(p.preco)}">
-        <div class="foto">
-          <img src="${f1}" alt="" loading="lazy" decoding="async" width="640" height="800">
-          ${f2 ? `<img src="${f2}" alt="" loading="lazy" decoding="async" width="640" height="800">` : ''}
-          ${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ''}
-        </div>
-        <div class="info">
-          <h3>${esc(p.nome)}</h3>
-          <span class="preco">${brl.format(p.preco)}</span>
-          <div class="cores" aria-hidden="true">${p.cores.slice(0, 4).map(bolinha).join('')}${extra}</div>
-        </div>
-      </a>
-    </article>`;
-  }
-
-  function renderGrade() {
-    const lista = filtrados();
-    const g = $('#grade');
-    if (!lista.length) {
-      g.innerHTML = `<div class="vazio"><p>Nenhuma peça encontrada para “${esc(estado.q)}”.</p><button class="btn btn-petroleo" type="button" id="limpar-busca">Limpar busca</button></div>`;
-    } else {
-      g.innerHTML = lista.map(cardHTML).join('');
-    }
-    const rotulo = estado.cat === 'todas' ? 'peças' : (nomeCat[estado.cat] || '').toLowerCase();
-    $('#contagem').textContent = lista.length === 1 ? `1 peça` : `${lista.length} ${lista.length ? rotulo : 'peças'}`;
-  }
-
-  $('#chips').addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    estado.cat = b.dataset.cat;
-    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-    renderGrade();
-    // se a lista já foi rolada, volta para o início dela
-    const barra = $('.ferramentas').getBoundingClientRect();
-    const grade = $('#contagem').getBoundingClientRect();
-    if (grade.top < barra.bottom) window.scrollTo({ top: window.scrollY + grade.top - barra.bottom - 16 });
-  });
-  let tBusca;
-  $('#busca').addEventListener('input', e => { clearTimeout(tBusca); tBusca = setTimeout(() => { estado.q = e.target.value; renderGrade(); }, 120); });
-  $('#ordem').addEventListener('change', e => { estado.ordem = e.target.value; renderGrade(); });
-  $('#grade').addEventListener('click', e => {
-    if (e.target.id === 'limpar-busca') { estado.q = ''; $('#busca').value = ''; renderGrade(); $('#busca').focus(); }
-  });
-
-  /* ---------------- brechó ---------------- */
-  const ROTULO_MEDIDA = { busto: 'Busto, de axila a axila', cintura: 'Cintura, de lado a lado', quadril: 'Quadril, de lado a lado', comprimento: 'Comprimento', manga: 'Manga' };
-  const rotuloMedida = k => ROTULO_MEDIDA[k] || k.charAt(0).toUpperCase() + k.slice(1);
-  const resumoBrecho = p => [p.tamanho && `Tamanho ${p.tamanho}`, p.estado && p.estado.charAt(0).toLowerCase() + p.estado.slice(1)].filter(Boolean).join(', ');
-
-  function cardBrechoHTML(p) {
-    const [f1, f2] = p.fotos || [];
-    return `<article class="card${p.vendida ? ' vendida' : ''}">
-      <a href="#peca/${p.id}" aria-label="${esc(p.nome)}, ${p.vendida ? 'vendida' : brl.format(p.preco)}">
-        <div class="foto">
-          ${f1 ? `<img src="${f1}" alt="" loading="lazy" decoding="async" width="640" height="800">` : ''}
-          ${f2 && !p.vendida ? `<img src="${f2}" alt="" loading="lazy" decoding="async" width="640" height="800">` : ''}
-          <span class="selo${p.vendida ? ' selo-vendida' : ''}">${p.vendida ? 'Vendida' : 'Peça única'}</span>
-        </div>
-        <div class="info">
-          <h3>${esc(p.nome)}</h3>
-          <span class="preco">${p.vendida ? 'Vendida' : brl.format(p.preco)}</span>
-          <p class="detalhe">${esc(resumoBrecho(p))}</p>
-        </div>
-      </a>
-    </article>`;
-  }
-
-  function renderBrecho() {
-    const tem = BRECHO.length > 0;
-    const disp = BRECHO.filter(p => !p.vendida).length;
-    $('#brecho-embreve').hidden = tem;
-    $('#brecho-vitrine').hidden = !tem;
-    const conta = $('#conta-brecho');
-    conta.textContent = tem ? (disp === 1 ? '1 peça' : `${disp} peças`) : 'em breve';
-    conta.classList.toggle('breve', !tem);
-    if (!tem) return;
-    const lista = [...BRECHO].sort((a, b) => (a.vendida ? 1 : 0) - (b.vendida ? 1 : 0));
-    $('#grade-brecho').innerHTML = lista.map(cardBrechoHTML).join('');
-    $('#contagem-brecho').textContent = disp === 0 ? 'Todas as peças desta leva foram vendidas. Fale com a Dani para saber das próximas.'
-      : disp === 1 ? '1 peça disponível' : `${disp} peças disponíveis`;
-  }
-
-  function fichaHTML(p) {
-    const linhas = [];
-    if (p.marca) linhas.push(['Marca', p.marca]);
-    if (p.tamanho) linhas.push(['Tamanho', `${p.tamanho} (etiqueta)`]);
-    if (p.estado) linhas.push(['Estado', p.estado]);
-    Object.entries(p.medidas || {}).forEach(([k, v]) => linhas.push([rotuloMedida(k), typeof v === 'number' ? `${v} cm` : v]));
-    const dl = `<dl class="ficha">${linhas.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;
-    return dl + (p.medidas ? '<p class="ficha-nota">Medidas da peça deitada, em centímetros.</p>' : '');
-  }
-
-  /* ---------------- departamentos (abas) ---------------- */
-  const DEPTOS = ['atelie', 'brecho', 'imports'];
-  function selecionarDepto(d) {
-    DEPTOS.forEach(x => {
-      const sel = x === d, aba = $(`#aba-${x}`);
-      aba.setAttribute('aria-selected', sel);
-      aba.tabIndex = sel ? 0 : -1;
-      $(`#painel-${x}`).hidden = !sel;
-    });
-  }
-  const marcarEndereco = d => history.replaceState(null, '', '#' + d);
-  function irParaDepto(d) { selecionarDepto(d); marcarEndereco(d); $('#colecao').scrollIntoView(); }
-
-  $('.deptos').addEventListener('click', e => {
-    const b = e.target.closest('[role="tab"]'); if (!b) return;
-    const d = b.id.replace('aba-', '');
-    selecionarDepto(d); marcarEndereco(d);
-  });
-  $('.deptos').addEventListener('keydown', e => {
-    const i = DEPTOS.findIndex(x => $(`#aba-${x}`) === document.activeElement);
-    const destino = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: DEPTOS.length - 1 }[e.key];
-    if (i < 0 || destino === undefined) return;
-    e.preventDefault();
-    const d = DEPTOS[(destino + DEPTOS.length) % DEPTOS.length];
-    selecionarDepto(d); marcarEndereco(d); $(`#aba-${d}`).focus();
-  });
-  document.querySelectorAll('a[data-depto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); irParaDepto(a.dataset.depto); }));
-
-  /* ---------------- produto ---------------- */
-  const dlgPeca = $('#dlg-peca');
-  let atual = null, fotoIdx = 0, qtd = 1;
-
-  function mostrarFoto(i) {
-    const p = atual; fotoIdx = (i + p.fotos.length) % p.fotos.length;
-    const img = $('#peca-foto');
-    img.src = p.fotos[fotoIdx];
-    img.alt = `${p.nome}, foto ${fotoIdx + 1} de ${p.fotos.length}`;
-    document.querySelectorAll('#peca-miniaturas button').forEach((b, j) => b.setAttribute('aria-current', j === fotoIdx));
-  }
-
-  function atualizarCor() {
-    const cor = $('#form-peca input[name="cor"]:checked')?.value;
-    $('#cor-escolhida').textContent = cor || '';
-    const aviso = $('#aviso-cor');
-    if (cor && cor !== atual.cores[0]) {
-      aviso.hidden = false;
-      aviso.textContent = `A foto mostra a peça em ${atual.cores[0].toLowerCase()}. Ela será produzida na cor que você escolheu.`;
-    } else aviso.hidden = true;
-  }
-
-  function abrirPeca(id) {
-    const p = porId[id]; if (!p) return;
-    atual = p; qtd = 1;
-    const b = !!p.brecho;
-    $('#peca-tipo').textContent = b ? 'Brechó, peça única' : (nomeCat[p.categoria] || '');
-    $('#peca-nome').textContent = p.nome;
-    $('#peca-preco').textContent = b && p.vendida ? 'Vendida' : brl.format(p.preco);
-    $('#peca-desc').textContent = p.descricao || '';
-    const tecido = b ? '' : `Tecido: ${p.tecido}`;
-    $('#peca-tecido').textContent = tecido;
-    $('#peca-tecido').hidden = !tecido;
-    $('#peca-ficha').innerHTML = b ? fichaHTML(p) : '';
-    $('#peca-ficha').hidden = !b;
-    $('#campo-cor').hidden = $('#campo-tam').hidden = $('#peca-qtd').hidden = b;
-    const botao = $('#peca-adicionar');
-    botao.disabled = b && !!p.vendida;
-    botao.textContent = b && p.vendida ? 'Vendida' : 'Adicionar à sacola';
-    $('#peca-prazo').textContent = !b ? (CFG.prazo || '')
-      : p.vendida ? 'Esta peça já foi vendida. Fale com a Dani para saber das próximas.'
-      : 'Peça única: a Dani confirma a disponibilidade pelo WhatsApp.';
-    $('#ajuda-texto').textContent = b ? 'Ficou com alguma dúvida?' : 'Precisa de ajuste ou de outra medida?';
-    $('#qtd-peca').textContent = '1';
-    $('#peca-erro').hidden = true;
-    $('#tam-escolhido').textContent = '';
-    $('#peca-miniaturas').innerHTML = p.fotos.length > 1 ? p.fotos.map((f, i) =>
-      `<button type="button" data-i="${i}" aria-label="Ver foto ${i + 1}"><img src="${f}" alt=""></button>`).join('') : '';
-    $('#foto-ant').hidden = $('#foto-prox').hidden = p.fotos.length < 2;
-    $('#peca-cores').innerHTML = b ? '' : p.cores.map((c, i) =>
-      `<label class="cor-op" title="${esc(c)}"><input type="radio" name="cor" value="${esc(c)}" ${i === 0 ? 'checked' : ''}><span style="background:${corFundo(c)}"></span><span class="sr-only">${esc(c)}</span></label>`).join('');
-    $('#peca-tamanhos').innerHTML = b ? '' : p.tamanhos.map(t =>
-      `<label class="tam-op"><input type="radio" name="tam" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('');
-    $('#peca-sob-medida').href = waLink(b
-      ? `Olá, Dani! Vi a peça ${p.nome} no brechó da Aura e queria tirar uma dúvida.`
-      : `Olá, Dani! Vi a peça ${p.nome} no site da Aura e queria conversar sobre ajuste ou medida personalizada.`);
-    mostrarFoto(0);
-    if (!b) atualizarCor();
-    if (!dlgPeca.open) dlgPeca.showModal();
-    dlgPeca.querySelector('.peca-rolagem').scrollTop = 0;
-    dlgPeca.querySelector('[data-fechar]').focus();
-  }
-
-  $('#peca-miniaturas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrarFoto(+b.dataset.i); });
-  $('#foto-ant').addEventListener('click', () => mostrarFoto(fotoIdx - 1));
-  $('#foto-prox').addEventListener('click', () => mostrarFoto(fotoIdx + 1));
-  dlgPeca.addEventListener('keydown', e => {
-    if (e.target.matches('input, textarea')) return;
-    if (e.key === 'ArrowLeft') mostrarFoto(fotoIdx - 1);
-    if (e.key === 'ArrowRight') mostrarFoto(fotoIdx + 1);
-  });
-  $('#peca-cores').addEventListener('change', atualizarCor);
-  $('#peca-tamanhos').addEventListener('change', e => { $('#tam-escolhido').textContent = e.target.value; $('#peca-erro').hidden = true; });
-  $('#qtd-menos').addEventListener('click', () => { qtd = Math.max(1, qtd - 1); $('#qtd-peca').textContent = qtd; });
-  $('#qtd-mais').addEventListener('click', () => { qtd = Math.min(20, qtd + 1); $('#qtd-peca').textContent = qtd; });
-  $('#abrir-guia').addEventListener('click', () => $('#dlg-guia').showModal());
-
-  $('#form-peca').addEventListener('submit', e => {
-    e.preventDefault();
-    if (atual.brecho) { // peça única: entra uma vez só na sacola
-      if (atual.vendida) return;
-      if (!sacola.some(i => i.id === atual.id)) { sacola.push({ id: atual.id, cor: '', tam: atual.tamanho || '', qtd: 1 }); salvar(); renderSacola(); }
-      dlgPeca.close();
-      abrirSacola();
-      return;
-    }
-    const cor = $('#form-peca input[name="cor"]:checked')?.value;
-    const tam = $('#form-peca input[name="tam"]:checked')?.value;
-    if (!tam) {
-      const erro = $('#peca-erro');
-      erro.textContent = 'Escolha um tamanho para adicionar à sacola.';
-      erro.hidden = false;
-      $('#peca-tamanhos input')?.focus();
-      return;
-    }
-    adicionar(atual.id, cor, tam, qtd);
-    dlgPeca.close();
-    abrirSacola();
-  });
-
-  // abre a peça pelo endereço (#peca/id), útil para enviar o link de um modelo
-  function lerEndereco() {
-    const h = location.hash.slice(1);
-    if (DEPTOS.includes(h)) { selecionarDepto(h); $('#colecao').scrollIntoView(); return; }
-    const m = location.hash.match(/^#peca\/([\w-]+)/);
-    if (m && porId[m[1]]) { selecionarDepto(porId[m[1]].brecho ? 'brecho' : 'atelie'); abrirPeca(m[1]); }
-  }
-  window.addEventListener('hashchange', lerEndereco);
-  dlgPeca.addEventListener('close', () => {
-    if (location.hash.startsWith('#peca/')) history.replaceState(null, '', location.pathname + location.search);
-  });
-
-  /* ---------------- sacola ---------------- */
-  const CHAVE = 'aura-sacola-v1';
-  let sacola = [];
-  try {
-    sacola = JSON.parse(localStorage.getItem(CHAVE) || '[]')
-      .filter(i => porId[i.id] && !porId[i.id].vendida) // peça do brechó vendida sai da sacola
-      .map(i => porId[i.id].brecho ? { ...i, qtd: 1 } : i);
-  } catch { sacola = []; }
-  const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(sacola)); } catch {} };
-  const dlgSacola = $('#dlg-sacola');
-
-  function adicionar(id, cor, tam, n) {
-    const ex = sacola.find(i => i.id === id && i.cor === cor && i.tam === tam);
-    if (ex) ex.qtd = Math.min(20, ex.qtd + n); else sacola.push({ id, cor, tam, qtd: n });
-    salvar(); renderSacola();
-  }
-
-  function renderSacola() {
-    const total = sacola.reduce((s, i) => s + porId[i.id].preco * i.qtd, 0);
-    const n = sacola.reduce((s, i) => s + i.qtd, 0);
-    const badge = $('#qtd-sacola');
-    badge.textContent = n;
-    badge.toggleAttribute('data-zero', n === 0);
-    $('#qtd-sacola-sr').textContent = n === 1 ? 'item na sacola' : 'itens na sacola';
-    $('#sacola-total').textContent = brl.format(total);
-    $('#form-sacola').hidden = n === 0;
-    $('#sacola-itens').innerHTML = n === 0
-      ? `<div class="sacola-vazia"><svg aria-hidden="true"><use href="#i-sacola"/></svg><p>Sua sacola está vazia. Escolha um modelo na coleção para começar.</p><button class="btn btn-petroleo" type="button" id="ir-colecao">Ver a coleção</button></div>`
-      : sacola.map((i, k) => {
-          const p = porId[i.id];
-          return `<div class="item">
-            <a class="mini" href="#peca/${p.id}" aria-label="Ver ${esc(p.nome)}"><img src="${p.fotos[0]}" alt=""></a>
-            <div>
-              <h3>${esc(p.nome)}</h3>
-              <p class="var">${p.brecho ? `Brechó, peça única${i.tam ? `, tamanho ${esc(i.tam)}` : ''}` : `${bolinha(i.cor)} ${esc(i.cor)}, tamanho ${esc(i.tam)}`}</p>
-              <div class="linha">
-                ${p.brecho ? '' : `<div class="qtd-ctrl" role="group" aria-label="Quantidade de ${esc(p.nome)}">
-                  <button type="button" data-acao="menos" data-k="${k}" aria-label="Diminuir"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
-                  <output>${i.qtd}</output>
-                  <button type="button" data-acao="mais" data-k="${k}" aria-label="Aumentar"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
-                </div>`}
-                <button type="button" class="remover" data-acao="remover" data-k="${k}">Remover</button>
-              </div>
-            </div>
-            <span class="subtotal">${brl.format(p.preco * i.qtd)}</span>
-          </div>`;
-        }).join('');
-  }
-
-  function abrirSacola() {
-    $('#enviado').hidden = true;
-    if (!dlgSacola.open) dlgSacola.showModal();
-  }
-
-  $('#abrir-sacola').addEventListener('click', abrirSacola);
-  $('#sacola-itens').addEventListener('click', e => {
-    if (e.target.id === 'ir-colecao') { dlgSacola.close(); $('#colecao').scrollIntoView(); return; }
-    const a = e.target.closest('a.mini'); if (a) { dlgSacola.close(); return; }
-    const b = e.target.closest('[data-acao]'); if (!b) return;
-    const k = +b.dataset.k, item = sacola[k];
-    if (b.dataset.acao === 'mais') item.qtd = Math.min(20, item.qtd + 1);
-    if (b.dataset.acao === 'menos') { if (item.qtd > 1) item.qtd--; else sacola.splice(k, 1); }
-    if (b.dataset.acao === 'remover') sacola.splice(k, 1);
-    salvar(); renderSacola();
-    const foco = $(`#sacola-itens [data-acao="${b.dataset.acao}"][data-k="${k}"]`) || $('#ir-colecao') || $('#sacola-itens .remover');
-    foco?.focus();
-  });
-
-  function mensagemPedido() {
-    const nome = $('#cliente-nome').value.trim();
-    const entrega = $('#form-sacola input[name="entrega"]:checked')?.value;
-    const obs = $('#cliente-obs').value.trim();
-    const linhas = ['Olá, Dani! Montei minha sacola no site da Aura e gostaria de fazer este pedido:', ''];
-    sacola.forEach((i, k) => {
-      const p = porId[i.id];
-      linhas.push(`${k + 1}. ${p.nome}`);
-      linhas.push(p.brecho ? `   Brechó, peça única${i.tam ? ` | Tamanho: ${i.tam}` : ''}` : `   Cor: ${i.cor} | Tamanho: ${i.tam} | Qtd: ${i.qtd}`);
-      linhas.push(`   ${brl.format(p.preco * i.qtd)}`);
-      linhas.push('');
-    });
-    const total = sacola.reduce((s, i) => s + porId[i.id].preco * i.qtd, 0);
-    linhas.push(`Total das peças: ${brl.format(total)}`);
-    if (entrega) linhas.push(`Entrega: ${entrega}`);
-    if (nome) linhas.push(`Nome: ${nome}`);
-    if (obs) linhas.push(`Observações: ${obs}`);
-    linhas.push('', 'Pode me confirmar disponibilidade, prazo e forma de pagamento?');
-    return linhas.join('\n');
-  }
-
-  $('#form-sacola').addEventListener('submit', e => {
-    e.preventDefault();
-    if (!sacola.length) return;
-    window.open(waLink(mensagemPedido()), '_blank', 'noopener');
-    $('#enviado').hidden = false;
-  });
-  $('#esvaziar').addEventListener('click', () => { sacola = []; salvar(); renderSacola(); $('#ir-colecao')?.focus(); });
-
-  /* ---------------- geral ---------------- */
-  document.querySelectorAll('dialog').forEach(d => {
-    d.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', () => d.close()));
-    d.addEventListener('click', e => { // clique fora do diálogo fecha
-      if (e.target !== d) return;
-      const r = d.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
-    });
-  });
-
-  $('#whats-rodape').href = waLink('Olá, Dani! Vim pelo site da Aura e gostaria de tirar uma dúvida.');
-  $('#brecho-avisar').href = waLink('Olá, Dani! Pode me avisar quando o brechó da Aura abrir?');
-  document.querySelectorAll('[data-interesse]').forEach(a => a.href = waLink(`Olá, Dani! Tenho interesse em ${a.dataset.interesse} nos imports da Aura. Pode me avisar quando chegar?`));
-  $('#imports-outro').href = waLink('Olá, Dani! Vi que a Aura vai ter imports. Estou procurando: ');
-  $('#conta-atelie').textContent = `${PRODS.length} peças`;
-
-  renderChips();
-  renderGrade();
-  renderBrecho();
-  renderSacola();
-  lerEndereco();
-})();
-</script>
+<script src="assets/js/aura.js"></script>
 </body>
 </html>

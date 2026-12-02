@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brechó · Aura · Curadoria & Atelier</title>
+<meta name="description" content="Peças únicas escolhidas a dedo pela Dani, com medidas reais e estado descrito.">
+<meta name="theme-color" content="#002830">
+<meta name="robots" content="noindex, nofollow"><!-- prévia: fora dos buscadores -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/aura.css">
+<link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+</head>
+<body data-pagina="brecho">
+<!-- Cabeçalho, rodapé, sacola e janela da peça entram por assets/js/aura.js -->
+<main id="conteudo">
+<section class="pagina-topo">
+  <div class="wrap">
+    <h1 class="tt">Brechó <span class="tag-breve" data-brecho-vazio>Em breve</span></h1>
+    <div class="barra" aria-hidden="true"></div>
+    <p>Peças únicas escolhidas a dedo pela Dani, prontas para começar uma nova história com você.</p>
+  </div>
+</section>
+<section class="conteudo" aria-label="Peças do brechó">
+  <div class="wrap">
+    <div class="embreve" data-brecho-vazio>
+      <div class="embreve-texto">
+        <h2 class="tt">Peças com história</h2>
+        <p>As primeiras peças chegam em breve. Enquanto isso, veja como o brechó vai funcionar.</p>
+        <ul class="promessas">
+          <li><strong>Peça única</strong><span>Cada peça existe uma vez só, sem reposição.</span></li>
+          <li><strong>Medidas reais</strong><span>Além do tamanho da etiqueta, você vê as medidas da própria peça.</span></li>
+          <li><strong>Estado descrito</strong><span>Fotos de frente, costas e detalhes, com qualquer marquinha avisada.</span></li>
+        </ul>
+        <a class="btn btn-petroleo" data-wa="Olá, Dani! Pode me avisar quando o brechó da Aura abrir?" href="#"><svg aria-hidden="true"><use href="#i-conversa"/></svg>Me avise quando abrir</a>
+      </div>
+      <div class="embreve-arte" aria-hidden="true">
+        <div class="arco arco-linha"></div>
+        <div class="arco arco-fundo"><svg><use href="#i-cabide"/></svg></div>
+      </div>
+    </div>
+    <div data-brecho-cheio hidden>
+      <div class="colecao-cabeca"><p>Cada peça existe uma vez só: confira o tamanho, as medidas reais e o estado antes de levar. Ela entra uma vez na sacola, e a Dani confirma a disponibilidade pelo WhatsApp.</p></div>
+      <p class="contagem" id="contagem-brecho" aria-live="polite"></p>
+      <div class="grade" id="grade-brecho"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="produtos.js"></script>
+<script src="brecho.js"></script>
+<script src="assets/js/aura.js"></script>
+</body>
+</html>

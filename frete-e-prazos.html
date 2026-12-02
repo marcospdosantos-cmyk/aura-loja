@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frete e prazos · Aura · Curadoria & Atelier</title>
+<meta name="description" content="Calcule o frete pelo CEP e veja os prazos de produção e entrega das peças da Aura.">
+<meta name="theme-color" content="#002830">
+<meta name="robots" content="noindex, nofollow"><!-- prévia: fora dos buscadores -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/aura.css">
+<link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+</head>
+<body data-pagina="frete">
+<!-- Cabeçalho, rodapé, sacola e janela da peça entram por assets/js/aura.js -->
+<main id="conteudo">
+<section class="pagina-topo">
+  <div class="wrap">
+    <h1 class="tt">Frete e prazos</h1>
+    <div class="barra" aria-hidden="true"></div>
+    <p>Quanto custa e quanto tempo leva para a sua peça chegar.</p>
+  </div>
+</section>
+<section class="conteudo ajuda">
+  <div class="wrap">
+    <nav class="ajuda-nav" aria-label="Ajuda" data-ajuda-nav></nav>
+    <article class="texto">
+      <h2>Calcule o frete</h2>
+      <p>Digite seu CEP para ver o valor e o prazo de entrega da sua região. Na sacola, o frete entra no total e vai junto no pedido pelo WhatsApp.</p>
+      <div class="frete-calc frete-pagina" id="frete-pagina"></div>
+      <p class="quadro" data-gratis hidden></p>
+
+      <h2>Valores por região</h2>
+      <div id="tabela-frete"></div>
+
+      <h2>Prazos</h2>
+      <h3>Peças do ateliê</h3>
+      <p><span data-prazo></span> O prazo de entrega da tabela começa a contar depois que a peça fica pronta e é postada.</p>
+      <h3>Peças do brechó</h3>
+      <p>Como já estão prontas, seguem para o envio assim que a Dani confirma o pedido com você.</p>
+
+      <h2 data-retirada>Retirada no ateliê</h2>
+      <p data-retirada>Se preferir, escolha “Retirar no ateliê” na sacola. A Dani combina com você o dia e o horário pelo WhatsApp.</p>
+
+      <h2>Envio</h2>
+      <p>As peças seguem embaladas com cuidado. Assim que a encomenda for postada, a Dani manda o código de rastreio pelo WhatsApp.</p>
+    </article>
+  </div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="produtos.js"></script>
+<script src="brecho.js"></script>
+<script src="assets/js/aura.js"></script>
+</body>
+</html>

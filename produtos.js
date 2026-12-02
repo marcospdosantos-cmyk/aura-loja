@@ -4,13 +4,7 @@
    tamanhos e fotos. Ao salvar, é só recarregar a página.
    ===================================================================== */
 
-window.AURA_CONFIG = {
-  // Número do WhatsApp da Dani: só dígitos, com 55 + DDD. Ex.: "5511987654321".
-  // Enquanto estiver vazio, o WhatsApp abre para a cliente escolher o contato.
-  whatsapp: "5542999973967",
-  // Texto do prazo exibido na página de cada peça
-  prazo: "Feita sob encomenda no ateliê: de 10 a 15 dias úteis.",
-};
+// WhatsApp, prazos, frete e Instagram ficam em config.js
 
 // Tipos de peça (ordem dos filtros)
 window.AURA_CATEGORIAS = [

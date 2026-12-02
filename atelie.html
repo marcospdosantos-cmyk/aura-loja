@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê · Aura · Curadoria & Atelier</title>
+<meta name="description" content="Peças feitas à mão no ateliê da Dani, sob encomenda, na cor e no tamanho que você escolher.">
+<meta name="theme-color" content="#002830">
+<meta name="robots" content="noindex, nofollow"><!-- prévia: fora dos buscadores -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/aura.css">
+<link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+</head>
+<body data-pagina="atelie">
+<!-- Cabeçalho, rodapé, sacola e janela da peça entram por assets/js/aura.js -->
+<main id="conteudo">
+<section class="pagina-topo">
+  <div class="wrap">
+    <h1 class="tt">Ateliê</h1>
+    <div class="barra" aria-hidden="true"></div>
+    <p>Peças feitas à mão no ateliê da Dani, sob encomenda. Abra o modelo para escolher a cor e o tamanho e monte sua sacola. O pedido é finalizado pelo WhatsApp.</p>
+  </div>
+</section>
+<section class="colecao" aria-label="Peças do ateliê">
+  <div class="wrap colecao-cabeca">
+    <p data-prazo></p>
+    <div class="busca-ordem">
+      <label class="busca"><span class="sr-only">Buscar peça</span>
+        <svg aria-hidden="true"><use href="#i-busca"/></svg>
+        <input type="search" id="busca" placeholder="Buscar peça ou tecido" autocomplete="off">
+      </label>
+      <label class="ordem"><span class="sr-only">Ordenar</span>
+        <select id="ordem">
+          <option value="destaques">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="nome">Nome, de A a Z</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="ferramentas">
+    <div class="wrap">
+      <div class="chips" id="chips" role="group" aria-label="Tipo de peça"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="contagem" id="contagem" aria-live="polite"></p>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="produtos.js"></script>
+<script src="brecho.js"></script>
+<script src="assets/js/aura.js"></script>
+</body>
+</html>
